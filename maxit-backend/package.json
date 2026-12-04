@@ -1,14 +1,15 @@
 {
-  "name": "maxit-starlink-backend",
+  "name": "maxit-telegram-backend",
   "version": "1.0.0",
-  "description": "MaxIt Starlink to Cell order page with automatic Telegram notifications",
+  "private": true,
+  "description": "MAXIT demo order page with Telegram order notifications",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "node-fetch": "^2.7.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
   }
 }
