@@ -1,0 +1,6 @@
+{
+  "name": "maxit-starlink-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MaxIt demo order page with Telegram notifications"
+}

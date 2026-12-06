@@ -1,15 +1,6 @@
 {
-  "name": "maxit-telegram-backend",
+  "name": "maxit-starlink-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "MAXIT demo order page with Telegram order notifications",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2"
-  }
+  "description": "MaxIt demo order page with Telegram notifications"
 }
