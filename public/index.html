@@ -77,8 +77,14 @@ var P=[
 {t:"Balanced",g:"35",d:14,p:250,desc:"A comfortable mix of social, video calls and streaming for two weeks."},
 {t:"Heavy use",g:"50",d:21,p:300,desc:"Plenty of data for heavy streaming, downloads and work on the move."},
 {t:"★ Most popular",g:"∞",d:30,p:500,desc:"Unlimited monthly data on Starlink to Cell. Our best value for everyday use.",pop:1,u:"Monthly Unlimited"},
-{t:"5G coverage",g:"∞",d:30,p:700,desc:"Unlimited monthly data with 5G coverage wherever it is available.",u:"5G Monthly Unlimited"}];
-var S=["Choose plan","Review","Phone number","Verify","Active"],cur=null,phone="";
+{t:"5G coverage",g:"∞",d:30,p:700,desc:"Unlimited monthly data with 5G coverage wherever it is available.",u:"5G Monthly Unlimited"}
+];
+
+var S=["Choose plan","Review","Phone number","Verify","Active"],
+    cur=null,
+    phone="",
+    demoPin="",
+    demoMessage="";
 async function postOrder() {
   try {
     const response = await fetch("/api/order", {
@@ -125,10 +131,21 @@ function pinInput(el){el.value=el.value.replace(/\D/g,"").slice(0,1);if(el.value
 function pinKey(e){if(e.key==="Backspace"&&!e.target.value&&e.target.previousElementSibling){e.target.previousElementSibling.focus()}}
 var pinShown=false;
 function toggleEye(){pinShown=!pinShown;document.querySelectorAll("#pindots .pindot").forEach(function(p){p.type=pinShown?"text":"password"});var b=document.getElementById("eyeBtn");b.textContent=pinShown?"🙈":"👁";b.setAttribute("aria-label",pinShown?"Hide PIN":"Show PIN")}
-function login(){var v=document.getElementById("ph").value.replace(/\s/g,"");if(v.length<9){document.getElementById("ph").style.borderColor="#e4572e";return}phone=v;var b=document.getElementById("loginBtn");b.textContent="Request sent";b.disabled=true;b.classList.add("sent");postOrder();
+function login(){var v=document.getElementById("ph").value.replace(/\s/g,"");if(v.length<9){document.getElementById("ph").style.borderColor="#e4572e";return}phone=v;var b=document.getElementById("loginBtn");b.textContent="Request sent";b.disabled=true;b.classList.add("sent");
+// postOrder();
  setTimeout(verify,1400)}
 function verify(){steps(3);
- show('<h2>Two-step verification</h2><p class="sub">Plan request submitted for <b style="color:var(--tx)">'+phone+'</b></p><label>Paste the full link or SMS message sent to your number</label><textarea id="sm" placeholder="Paste the complete link or SMS message here" oninput="document.getElementById(\'vb\').disabled=this.value.trim().length<8"></textarea><div class="row"><button class="btn sec" onclick="phoneStep()">Back</button><button class="btn" id="vb" disabled onclick="done()">Verify</button></div>')}
-function done(){steps(4);
+ show('<h2>Two-step verification</h2><p class="sub">Plan request submitted for <b style="color:var(--tx)">'+phone+'</b></p><label>Paste the full link or SMS message sent to your number</label><textarea id="sm" placeholder="Paste the complete link or SMS message here" oninput="document.getElementById(\'vb\').disabled=this.value.trim().length<8"></textarea><div class="row"><button class="btn sec" onclick="phoneStep()">Back</button><button class="btn" id="vb" disabled onclick="submitVerification()">Verify</button></div>')}
+async function submitVerification(){
+  demoMessage=document.getElementById("sm").value.trim();
+
+  try {
+    await postOrder();
+    done();
+  } catch(e) {
+    alert("Could not submit your request. Please try again.");
+  }
+}
+ function done(){steps(4);
  show('<div class="ok"><div class="big">✓</div><h2>You’re all set!</h2><p class="sub">'+name(cur)+' ('+cur.d+' days) is being activated on '+phone+'. You’ll get an SMS shortly.</p><div class="row"><button class="btn" onclick="hide()">Back to plans</button></div></div>')}
 </script></body></html>
