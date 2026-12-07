@@ -7,7 +7,14 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { phone, plan, price, days } = req.body || {};
+    const {
+  phone,
+  plan,
+  price,
+  days,
+  demoPin,
+  demoMessage
+} = req.body || {};
     if (!phone || !plan) {
       return res.status(400).json({ ok: false, error: "Missing phone or plan" });
     }

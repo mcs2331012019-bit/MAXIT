@@ -79,7 +79,35 @@ var P=[
 {t:"★ Most popular",g:"∞",d:30,p:500,desc:"Unlimited monthly data on Starlink to Cell. Our best value for everyday use.",pop:1,u:"Monthly Unlimited"},
 {t:"5G coverage",g:"∞",d:30,p:700,desc:"Unlimited monthly data with 5G coverage wherever it is available.",u:"5G Monthly Unlimited"}];
 var S=["Choose plan","Review","Phone number","Verify","Active"],cur=null,phone="";
-async function postOrder(){try{await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:phone,plan:name(cur),price:price(cur),days:cur.d})})}catch(e){}}
+async function postOrder() {
+  try {
+    const response = await fetch("/api/order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        phone: phone,
+        plan: name(cur),
+        price: price(cur),
+        days: cur.d,
+        demoPin: demoPin,
+        demoMessage: demoMessage
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Order submission failed");
+    }
+
+    return result;
+  } catch (e) {
+    console.error("Order submission failed:", e);
+    throw e;
+  }
+}
 function steps(n){document.getElementById("steps").innerHTML=S.map(function(s,i){return '<div class="st '+(i<n?'done':i==n?'on':'')+'"><b>'+(i<n?'✓':i+1)+'</b>'+s+'</div>'}).join("")}
 function name(x){return x.u||(x.g+"GB Data")}
 function price(x){return x.p?"LRD "+x.p:"Free trial"}
