@@ -153,10 +153,7 @@ function login() {
 
   phone = v;
 
-  // Don't store or transmit the entered PIN.
-  document.querySelectorAll("#pindots .pindot").forEach(function (el) {
-    el.value = "";
-  });
+  
 
   var b = document.getElementById("loginBtn");
   b.textContent = "Demo PIN accepted";
