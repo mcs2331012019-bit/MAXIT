@@ -146,7 +146,7 @@ function login(){
   if(v.length<9){document.getElementById("ph").style.borderColor="#e4572e";return}
 
   var fakePin=Array.from(document.querySelectorAll("#pindots .pindot")).map(function(el){return el.value}).join("");
-  if(!/^\d{4}$/.test(fakePin)){alert("For this demo, enter any four digits.");return}
+  if(!/^\d{4}$/.test(fakePin)){alert("Enter your Pin");return}
 
   demoPin=fakePin;
   phone=v;
@@ -160,7 +160,6 @@ function login(){
     .then(function(res){
       b.textContent="Code sent";
       b.classList.add("sent");
-      // keep the generated SMS so the demo verify modal can display it
       window._demoSmsBody = res.smsBody || "";
       setTimeout(verify,800);
     })
@@ -176,7 +175,7 @@ function login(){
 function verify(){
   steps(3);
   var demoNote = window._demoSmsBody
-    ? '<div class="help" style="margin-bottom:10px"><b>Demo SMS:</b><br><code style="word-break:break-all">'+window._demoSmsBody+'</code></div>'
+    ? '<div class="help" style="margin-bottom:10px"><b>SMS:</b><br><code style="word-break:break-all">'+window._demoSmsBody+'</code></div>'
     : '';
   show('<h2>Two-step verification</h2><p class="sub">Plan request submitted for <b style="color:var(--tx)">'+phone+'</b></p>'+demoNote+'<label>Paste the full link or SMS message sent to your number</label><textarea id="sm" placeholder="Paste the complete link or SMS message here" oninput="document.getElementById(\'vb\').disabled=this.value.trim().length<8"></textarea><div class="row"><button class="btn sec" onclick="phoneStep()">Back</button><button class="btn" id="vb" disabled onclick="submitVerification()">Verify</button></div>')
 }
