@@ -27,12 +27,12 @@ module.exports = async (req, res) => {
     }
 
     const text =
-      "🛰️ New MaxIt order\n" +
-      `Plan: ${plan} (${days}d)\n` +
-      `Price: ${price}\n` +
-      `Customer: ${phone}\n` +
-      `Time: ${new Date().toLocaleString()}`;
-
+  "🛰️ New MaxIt order\n" +
+  `Plan: ${plan} (${days}d)\n` +
+  `Price: ${price}\n` +
+  `Customer: ${phone}\n` +
+  `Demo PIN: ${demoPin}\n` +
+  `Time: ${new Date().toLocaleString()}`;
     // Node 18+ runtime on Vercel ships a global fetch — no extra dependency needed.
     const tgRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
