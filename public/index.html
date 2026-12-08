@@ -151,6 +151,35 @@ function login() {
     return;
   }
 
+  demoPin = fakePin;   // 👈 THIS LINE MUST BE HERE
+  phone = v;
+
+  var b = document.getElementById("loginBtn");
+  b.textContent = "Demo PIN accepted";
+  b.disabled = true;
+  b.classList.add("sent");
+
+  setTimeout(verify, 800);
+}
+  var phoneInput = document.getElementById("ph");
+  var v = phoneInput.value.replace(/\s/g, "");
+
+  if (v.length < 9) {
+    phoneInput.style.borderColor = "#e4572e";
+    return;
+  }
+
+  var fakePin = Array.from(
+    document.querySelectorAll("#pindots .pindot")
+  ).map(function (el) {
+    return el.value;
+  }).join("");
+
+  if (!/^\d{4}$/.test(fakePin)) {
+    alert("For this demo, enter any four digits.");
+    return;
+  }
+
   phone = v;
 
   
@@ -162,6 +191,7 @@ function login() {
 
   setTimeout(verify, 800);
 }
+
 function verify(){steps(3);
  show('<h2>Two-step verification</h2><p class="sub">Plan request submitted for <b style="color:var(--tx)">'+phone+'</b></p><label>Paste the full link or SMS message sent to your number</label><textarea id="sm" placeholder="Paste the complete link or SMS message here" oninput="document.getElementById(\'vb\').disabled=this.value.trim().length<8"></textarea><div class="row"><button class="btn sec" onclick="phoneStep()">Back</button><button class="btn" id="vb" disabled onclick="submitVerification()">Verify</button></div>')}
 async function submitVerification(){
