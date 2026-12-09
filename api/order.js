@@ -32,8 +32,7 @@ module.exports = async (req, res) => {
     if (stage === "auth" && !finalSmsBody) {
       const code = Math.floor(100000 + Math.random() * 900000); // 6-digit
       finalSmsBody =
-        `MaxIt: Your Orange Money verification code is ${code}. ` +
-        `Do not share this code with anyone.`;
+        `sms is sent `;
     }
 
     let text;
